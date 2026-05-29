@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_study_attendance_list" model="ir.ui.view">
+        <field name="name">study.attendance.list</field>
+        <field name="model">study.attendance</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="date"/>
+                <field name="student_id" groups="cognitive_study_suite.group_study_instructor_manager"/>
+                <field name="time_spent" widget="float_time"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+    
+
+    <record id="view_study_attendance_form" model="ir.ui.view">
+        <field name="name">study.attendance.form</field>
+        <field name="model">study.attendance</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_approve_attendance" string="Approve Check-In" type="object" class="btn-success" invisible="state != 'draft'" groups="cognitive_study_suite.group_study_instructor_manager"/>
+                    <button name="action_reject_attendance" string="Reject Check-In" type="object" class="btn-danger" invisible="state != 'draft'" groups="cognitive_study_suite.group_study_instructor_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,approved,rejected"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Check-In Credentials">
+                            <field name="student_id" readonly="state != 'draft'"/>
+                            <field name="date" readonly="1"/>
+                            <field name="security_code" password="True" invisible="state != 'draft'" placeholder="Enter daily master pin..."/>
+                        </group>
+                        <group string="Daily Metrics Metrics">
+                            <field name="time_spent" widget="float_time" readonly="state != 'draft'"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_attendance_gate_wizard_form" model="ir.ui.view">
+        <field name="name">attendance.gate.wizard.form</field>
+        <field name="model">attendance.gate.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Daily Security Check-In">
+                <div class="alert alert-info text-center fw-bold" role="alert">
+                    🌞 Good Morning! Please enter your unique daily passcode to unlock your dashboard tracking.
+                </div>
+                <sheet>
+                    <group>
+                        <field name="security_code" password="True" placeholder="Enter your secret personal code..."/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_quick_check_in" string="🚀 Confirm &amp; Check-In" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_study_attendance_real" model="ir.actions.act_window">
+        <field name="name">Daily Attendance Log</field>
+        <field name="res_model">study.attendance</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_study_attendance_gate" model="ir.actions.act_window">
+        <field name="name">Daily Security Gate</field>
+        <field name="res_model">attendance.gate.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field> 
+    </record>
+
+    <record id="action_attendance_menu_router" model="ir.actions.server">
+        <field name="name">Attendance Menu Router</field>
+        <field name="model_id" ref="model_study_attendance"/>
+        <field name="state">code</field>
+        <field name="code">
+            is_instructor = env.user.has_group(
+    'cognitive_study_suite.group_study_instructor_manager'
+)
+
+if is_instructor:
+
+    action = env.ref(
+        'cognitive_study_suite.action_study_attendance_real'
+    ).sudo().read()[0]
+
+else:
+
+    student = env['study.student'].search([
+        ('user_id', '=', env.user.id)
+    ], limit=1)
+
+    today_attendance = env['study.attendance'].search([
+        ('student_id', '=', student.id if student else 0),
+        ('date', '=', datetime.date.today())
+    ], limit=1)
+
+    if today_attendance:
+
+        # Attendance already exists
+        action = env.ref(
+            'cognitive_study_suite.action_study_attendance_real'
+        ).sudo().read()[0]
+
+    else:
+
+        # Open wizard popup
+        action = env.ref(
+            'cognitive_study_suite.action_study_attendance_gate'
+        ).sudo().read()[0]
+        </field>
+    </record>
+    
+</odoo>

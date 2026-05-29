@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_study_course_list" model="ir.ui.view">
+        <field name="name">study.course.list</field>
+        <field name="model">study.course</field>
+        <field name="arch" type="xml">
+            <list decoration-warning="difficulty == 'medium'" decoration-danger="difficulty == 'hard'" decoration-success="difficulty == 'easy'" >
+                <field name="title"/>
+                <field name="category" widget="badge"/>
+                <field name="difficulty" widget="badge"/>
+                <field name="duration" widget="float_time" sum="Total Course Clock"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_study_course_form" model="ir.ui.view">
+        <field name="name">study.course.form</field>
+        <field name="model">study.course</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="title" string="Course Title"/>
+                        <h1><field name="title" placeholder="e.g., Advanced Python &amp; Data Structures"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="category"/>
+                            <field name="difficulty"/>
+                        </group>
+                        <group>
+                            <field name="duration" widget="float_time"/>
+                            <field name="total_logged_hours" widget="float_time" readonly="1"/>
+                            <field name="progress_percentage" widget="progressbar" string="Live Progress"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Enrolled Students">
+                            <field name="student_ids" widget="many2many_tags"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_study_course" model="ir.actions.act_window">
+        <field name="name">Courses &amp; Syllabus</field>
+        <field name="res_model">study.course</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_batch_attendance_wizard_form" model="ir.ui.view">
+        <field name="name">batch.attendance.wizard.form</field>
+        <field name="model">batch.attendance.wizard</field>
+        <field name="arch" type="xml">
+           <form string="Mass Attendance Log Grid">
+                <group>
+                    <group>
+                        <field name="batch_id" options="{'no_create': True}"/>
+                        <field name="course_id" options="{'no_create': True}"/>
+                        <field name="topic" placeholder="e.g. Biohacking Protocols"/>
+                    </group>
+                    <group>
+                        <field name="date"/>
+                        <field name="time_spent" widget="float_time"/>
+                        <field name="productivity_score"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_mass_log_sessions" string="Inject Mass Logs (One-Shot)" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_batch_attendance_wizard" model="ir.actions.act_window">
+        <field name="name">Mass Log Batch Sessions</field>
+        <field name="res_model">batch.attendance.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field> 
+    </record>
+
+</odoo>

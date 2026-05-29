@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <record id="course_python" model="study.course">
+            <field name="title">Advanced Python &amp; Architecture</field>
+            <field name="duration">40.0</field>
+            <field name="code">AD-ADV19</field>
+            <field name="difficulty">hard</field>
+            <field name="category">tech</field>
+        </record>
+
+        <record id="course_business" model="study.course">
+            <field name="title">Enterprise Business Scaling</field>
+            <field name="duration">25.0</field>
+            <field name="code">EBS-10</field>
+            <field name="difficulty">medium</field>
+            <field name="category">business</field>
+        </record>
+
+        <record id="student_saif" model="study.student">
+            <field name="name">Saif ul Islam</field>
+            <field name="focus_hours">35.0</field>
+            <field name="productivity_score">95</field>
+            <field name="skill_level">expert</field>
+            <field name="learning_style">kinesthetic</field>
+            <field name="course_ids" eval="[(6, 0, [ref('course_python'), ref('course_business')])]"/>
+        </record>
+
+        <record id="student_asif" model="study.student">
+            <field name="name">Asif Khan</field>
+            <field name="focus_hours">20.0</field>
+            <field name="productivity_score">70</field>
+            <field name="skill_level">beginner</field>
+            <field name="learning_style">visual</field>
+            <field name="course_ids" eval="[(6, 0, [ref('course_python')])]"/>
+        </record>
+
+        <record id="session_saif_01" model="study.session">
+            <field name="student_id" ref="student_saif"/>
+            <field name="course_id" ref="course_python"/>
+            <field name="topic">Odoo 19 Framework and Inheritance Matrix</field>
+            <field name="time_spent">3.5</field>
+            <field name="score">92</field>
+            <field name="notes">Mastered the One2many constraint workflows. Ready for complex logic execution.</field>
+        </record>
+
+        <record id="session_asif_01" model="study.session">
+            <field name="student_id" ref="student_asif"/>
+            <field name="course_id" ref="course_python"/>
+            <field name="topic">Basic Python Variables &amp; Loops</field>
+            <field name="time_spent">0.2</field> <field name="score">45</field>      <field name="notes">Struggling with infinite loop concepts. Need immediate attention.</field>
+        </record>
+
+        <record id="goal_saif_01" model="study.goal">
+            <field name="student_id" ref="student_saif"/>
+            <field name="course_id" ref="course_python"/>
+            <field name="target">Build complete Cognitive Study Suite ERP without support</field>
+            <field name="deadline" eval="datetime.now().date() + timedelta(days=10)"/>
+            <field name="completion_percent">60</field>
+            <field name="state">active</field>
+        </record>
+
+        <record id="user_study_test_student" model="res.users">
+            <field name="name">Saif Ul Islam Student</field>
+            <field name="login">saifgaming500@gmail.com</field>
+            <field name="password">123456</field>
+            <field name="notification_type">inbox</field>
+        </record>
+
+        <record id="user_study_test_student_ali" model="res.users">
+            <field name="name">Ali Khan Student</field>
+            <field name="login">nexusxsolution@gmail.com</field>
+            <field name="password">123456</field>
+            <field name="notification_type">inbox</field>
+        </record>
+        
+    </data>
+</odoo>

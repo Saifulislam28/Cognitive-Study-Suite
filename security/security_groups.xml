@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        
+        <record id="module_category_cognitive_study_suite" model="ir.module.category">
+            <field name="name">Cognitive Study Suite</field>
+            <field name="description">Access management levels for Cognitive Performance Tracking.</field>
+            <field name="sequence">10</field>
+        </record>
+
+        <record id="privilege_cognitive_study_suite" model="res.groups.privilege">
+            <field name="name">Cognitive Suite Full Privilege</field>
+            <field name="category_id" ref="module_category_cognitive_study_suite"/>
+        </record>
+
+        <record id="group_study_student_viewer" model="res.groups">
+            <field name="name">Student / Viewer</field>
+            <field name="privilege_id" ref="privilege_cognitive_study_suite"/>
+            <field name="comment">Users can only view their metrics, courses, and session logs.</field>
+        </record>
+
+        <record id="group_study_instructor_manager" model="res.groups">
+            <field name="name">Instructor / Manager</field>
+            <field name="privilege_id" ref="privilege_cognitive_study_suite"/>
+            <field name="implied_ids" eval="[(4, ref('group_study_student_viewer'))]"/>
+            <field name="comment">Instructors have complete CRUD operational authorities over data points.</field>
+        </record>
+
+    </data>
+</odoo>

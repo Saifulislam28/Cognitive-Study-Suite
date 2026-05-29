@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_study_session_list" model="ir.ui.view">
+        <field name="name">study.session.list</field>
+        <field name="model">study.session</field>
+        <field name="arch" type="xml">
+           <list sample="1">
+                <header>
+                    <button name="%(cognitive_study_suite.action_study_data_sync_wizard)d" 
+                            string="Sync External Data" 
+                            type="action" 
+                            class="btn-secondary" 
+                            icon="fa-refresh"
+                            display="always"
+                            groups="cognitive_study_suite.group_study_instructor_manager"/>
+                </header>
+                <field name="date"/>
+                <field name="student_id"/>
+                <field name="course_id"/>
+                <field name="topic"/>
+                <field name="time_spent" widget="float_time" sum="Total Study Hours"/>
+                <field name="score" avg="Average Score (%)"/>
+                <field name="mastery_status" widget="badge" 
+                       decoration-danger="mastery_status == 'weak'" 
+                       decoration-warning="mastery_status == 'progressing'" 
+                       decoration-success="mastery_status == 'mastered'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_study_session_form" model="ir.ui.view">
+        <field name="name">study.session.form</field>
+        <field name="model">study.session</field>
+        <field name="arch" type="xml">
+           <form>
+                <header>
+                    <button name="action_submit" string="Submit Session" type="object" 
+                        class="btn-primary" invisible="state != 'draft'"/> 
+                    <button name="action_approved" string="Approve" type="object" 
+                        class="btn-success" invisible="state != 'submitted'"
+                        groups="cognitive_study_suite.group_study_instructor_manager"/>
+                    <button name="action_lock" string="Lock Record" type="object" 
+                        class="btn-danger" invisible="state != 'approved'"
+                        groups="cognitive_study_suite.group_study_instructor_manager"/>
+                    <button name="action_reset_to_draft" string="🔓 Unlock &amp; Reset to Draft" type="object" 
+                        class="btn-warning" invisible="state not in ['approved', 'locked']"
+                        groups="cognitive_study_suite.group_study_instructor_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,submitted,approved,locked"/>
+                </header>
+              <sheet>
+                  <group>
+                        <group string="Session Core Metadata">
+                            <field name="student_id"/>
+                            <field name="course_id" domain="[('student_ids', 'in', student_id)]"/>
+                            <field name="topic"/>
+                            <field name="date"/>
+                        </group>
+                        <group string="Metrics &amp; Progress">
+                            <field name="time_spent" widget="float_time"/>
+                            <field name="score"/>
+                            <field name="mastery_status" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Study Notes &amp; Key Takeaways">
+                        <field name="notes" placeholder="Write formulas, weak definitions, or items requiring immediate revision..." nolabel="1"/>
+                    </group>
+              </sheet> 
+              <chatter>
+                  <field name="message_follower_ids"/>
+                  <field name="activity_ids"/>
+                  <field name="message_ids"/>
+              </chatter>
+           </form>
+        </field>
+    </record>
+
+    <record id="view_study_session_graph" model="ir.ui.view">
+        <field name="name">study.session.graph</field>
+        <field name="model">study.session</field>
+        <field name="arch" type="xml">
+            <graph string="Study Sessions Performance Analytics" type="bar" sample="1">
+                 <field name="student_id" type="row"/>
+                 <field name="score" type="measure" operator="avg" />
+                 <field name="course_id" type="col" />
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_study_session_pivot" model="ir.ui.view">
+        <field name="name">study.session.pivot</field>
+        <field name="model">study.session</field>
+        <field name="arch" type="xml">
+            <pivot string="Cognitive Deep-Dive Analysis Matrix" sample="1" >
+                <field name="student_id" type="row"/>
+                <field name="date" interval="month" type="col"/>
+                <field name="score" type="measure" operator="avg"/>
+                <field name="time_spent" type="measure" operator="sum"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_study_session" model="ir.actions.act_window">
+        <field name="name">Study Session</field>
+        <field name="res_model">study.session</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_study_session_reporting" model="ir.actions.act_window">
+        <field name="name">Sessions Analysis Dashboard</field>
+        <field name="res_model">study.session</field>
+        <field name="view_mode">graph,pivot</field> 
+    </record>
+
+</odoo>

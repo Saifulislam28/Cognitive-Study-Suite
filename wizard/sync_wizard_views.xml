@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_study_data_sync_wizard_form" model="ir.ui.view">
+        <field name="name">study.data.sync.wizard.form</field>
+        <field name="model">study.data.sync.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Sync External Platform Logs">
+                <sheet>
+                    <p class="alert alert-info" role="alert">
+                        💡 <b>Stealth Sync Instructions:</b> Paste your exported logs from Notion/Toggl apps in raw JSON format. Ensure <code>course_code</code> aligns perfectly with database records.
+                    </p>
+                    <group>
+                        <field name="student_id" placeholder="Select target capability profile..."/>
+                    </group>
+                    <group string="JSON Payload Data Packet">
+                        <field name="json_data" nolabel="1" placeholder='[\n  {"course_code": "NDF-01", "duration": 2.5, "topic": "Circadian Synchronization Strategy"}\n]' style="font-family: monospace; min-height: 150px;"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_process_sync" string="Execute Smart Sync" type="object" class="btn-primary" data-hotkey="q"/>
+                    <button string="Discard" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_study_data_sync_wizard" model="ir.actions.act_window">
+        <field name="name">External Platform Data Sync Engine</field>
+        <field name="res_model">study.data.sync.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field> </record>
+</odoo>

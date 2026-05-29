@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem
+        id="main_menu_cognitive_study_real"
+        name="Cognitive Study Student"
+        sequence="15"/>
+
+    <menuitem id="menu_study_student" name="Students" parent="main_menu_cognitive_study_real" action="action_study_student" sequence="1"/>
+
+
+    <menuitem id="menu_study_attendance" 
+              name="Daily Check-In" 
+              parent="main_menu_cognitive_study_real" 
+              action="action_attendance_menu_router" 
+              sequence="10"/>
+
+    <menuitem id="menu_study_course" name="Courses" parent="main_menu_cognitive_study_real" action="action_study_course" sequence="2"/>
+    <menuitem id="menu_study_session" name="Sessions" parent="main_menu_cognitive_study_real" action="action_study_session" sequence="3"/>
+    <menuitem id="menu_study_goal" name="Goals" parent="main_menu_cognitive_study_real" action="action_study_goal" sequence="4"/>
+    <menuitem id="menu_study_reporting_root" name="Reporting" parent="main_menu_cognitive_study_real" sequence="50"/>
+    <menuitem id="menu_study_session_report" name="Sessions Analysis" parent="main_menu_cognitive_study_real" action="action_study_session_reporting" sequence="10"/>
+    <menuitem id="menu_study_batch_wizard_action" name="Mass Logger Grid" parent="main_menu_cognitive_study_real" action="action_batch_attendance_wizard" sequence="25"/>
+    
+</odoo>

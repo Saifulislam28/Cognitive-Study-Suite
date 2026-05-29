@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="rule_study_student_viewer" model="ir.rule">
+            <field name="name">Student: See Own Profile Only</field>
+            <field name="model_id" ref="model_study_student"/>
+            <field name="groups" eval="[(4, ref('cognitive_study_suite.group_study_student_viewer'))]"/>
+            <field name="domain_force">[('user_id', '=', user.id)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="rule_study_student_manager" model="ir.rule">
+            <field name="name">Instructor: See All Student Profiles</field>
+            <field name="model_id" ref="model_study_student"/>
+            <field name="groups" eval="[(4, ref('cognitive_study_suite.group_study_instructor_manager'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <record id="rule_study_session_viewer" model="ir.rule">
+            <field name="name">Student: See Own Sessions Only</field>
+            <field name="model_id" ref="model_study_session"/>
+            <field name="groups" eval="[(4, ref('cognitive_study_suite.group_study_student_viewer'))]"/>
+            <field name="domain_force">[('student_id.user_id', '=', user.id)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="True"/> 
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="rule_study_session_manager" model="ir.rule">
+            <field name="name">Instructor: See All Sessions</field>
+            <field name="model_id" ref="model_study_session"/>
+            <field name="groups" eval="[(4, ref('cognitive_study_suite.group_study_instructor_manager'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <record id="rule_study_goal_viewer" model="ir.rule">
+            <field name="name">Student: See Own Learning Goals Only</field>
+            <field name="model_id" ref="model_study_goal"/>
+            <field name="groups" eval="[(4, ref('cognitive_study_suite.group_study_student_viewer'))]"/>
+            <field name="domain_force">[('student_id.user_id', '=', user.id)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/> <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="rule_study_goal_manager" model="ir.rule">
+            <field name="name">Instructor: See All Learning Goals</field>
+            <field name="model_id" ref="model_study_goal"/>
+            <field name="groups" eval="[(4, ref('cognitive_study_suite.group_study_instructor_manager'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+        <record id="rule_study_course_viewer" model="ir.rule">
+            <field name="name">Student: See Enrolled Courses Only</field>
+            <field name="model_id" ref="model_study_course"/>
+            <field name="groups" eval="[(4, ref('cognitive_study_suite.group_study_student_viewer'))]"/>
+            <field name="domain_force">[('student_ids.user_id', '=', user.id)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+
+        <record id="rule_study_course_manager" model="ir.rule">
+            <field name="name">Instructor: See Global Course Catalog</field>
+            <field name="model_id" ref="model_study_course"/>
+            <field name="groups" eval="[(4, ref('cognitive_study_suite.group_study_instructor_manager'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+       <record id="rule_study_attendance_viewer" model="ir.rule">
+            <field name="name">Student: See Own Attendance Only</field>
+            <field name="model_id" ref="model_study_attendance"/>
+            <field name="groups" eval="[(4, ref('cognitive_study_suite.group_study_student_viewer'))]"/>
+            <field name="domain_force">[('student_id.user_id', '=', user.id)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/> 
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record> 
+
+        <record id="rule_study_attendance_manager" model="ir.rule">
+            <field name="name">Instructor: See All Attendances</field>
+            <field name="model_id" ref="model_study_attendance"/>
+            <field name="groups" eval="[(4, ref('cognitive_study_suite.group_study_instructor_manager'))]"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+
+    </data>
+</odoo>

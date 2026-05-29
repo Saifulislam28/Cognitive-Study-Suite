@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="ir_cron_check_student_goals" model="ir.actions.server">
+            <field name="name">Cognitive Suite: Overdue Goals Tracker Scheduler</field>
+            <field name="model_id" ref="model_study_goal"/>
+            <field name="state">code</field>
+            <field name="code">model.cron_check_overdue_goals()</field>
+        </record>
+
+        <record id="cron_study_goal_tracker" model="ir.cron">
+            <field name="name">Cognitive Suite: Daily Performance Audit</field>
+            <field name="model_id" ref="model_study_goal"/>
+            <field name="state">code</field>
+            <field name="code">model.cron_check_overdue_goals()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="active" eval="True"/>
+        </record>
+
+        <record id="ir_cron_auto_lock_weekly_sessions" model="ir.cron">
+            <field name="name">Cognitive Suite: Weekly Session Auto-Lock</field>
+            <field name="model_id" ref="model_study_session"/>
+            <field name="state">code</field>
+            <field name="code">
+sessions = env['study.session'].search([('state', '=', 'approved')])
+if sessions:
+    sessions.action_lock()
+            </field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">weeks</field>
+            <field name="nextcall" eval="(datetime.now() + relativedelta(weekday=6, hour=23, minute=59, second=0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="active" eval="True"/>
+        </record>
+        
+    </data>
+</odoo>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_bulk_session_process_wizard_form" model="ir.ui.view">
+        <field name="name">bulk.session.process.wizard.form</field>
+        <field name="model">bulk.session.process.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Mass Status Transition Factory">
+                <sheet>
+                    <div class="alert alert-warning" role="alert">
+                        ⚠️ <b>Attention:</b> You are about to modify <field name="selected_session_count" class="fw-bold"/> selected records simultaneously. This action will rewrite core tracking registers.
+                    </div>
+                    <group>
+                        <group>
+                            <field name="target_state" widget="radio"/>
+                        </group>
+                    </group>
+                    <group string="Global Review Log / Evaluation Notes">
+                        <field name="bulk_notes" placeholder="e.g., Verified performance matrix, closing batch records for weekly audits." nolabel="1"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_execute_bulk_processing" string="Confirm Batch Execution" type="object" class="btn-danger" data-hotkey="q"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_bulk_session_process" model="ir.actions.act_window">
+        <field name="name">Mass Status Transition</field>
+        <field name="res_model">bulk.session.process.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="model_study_session"/>
+        <field name="binding_view_types">list</field>
+    </record>
+</odoo>
